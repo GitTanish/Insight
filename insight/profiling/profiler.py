@@ -54,7 +54,7 @@ def _infer_role(series: pd.Series, unique_count: int, row_count: int, name: str 
     if non_null.empty:
         return ColumnRole.categorical, dtype
 
-    sample = non_null.astype(str).head(500)
+    sample = non_null.head(500).astype(str)
     parsed_dates = pd.to_datetime(sample, errors="coerce", format="mixed")
     if parsed_dates.notna().mean() > 0.85 and sample.str.len().min() >= 6:
         return ColumnRole.datetime, dtype
