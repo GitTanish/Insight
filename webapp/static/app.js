@@ -478,6 +478,15 @@
             });
         }
 
+        textarea.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+                e.preventDefault();
+                if (textarea.value.trim() && composer.dataset.busy !== "1") {
+                    composer.requestSubmit();
+                }
+            }
+        });
+
         composer.addEventListener("submit", async function (e) {
             e.preventDefault();
             const question = textarea.value.trim();
